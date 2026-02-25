@@ -1,0 +1,316 @@
+/* ============================================
+   AURA HUD Theme — Glassmorphism & Sci-fi Effects
+   ============================================ */
+
+/* ---- Glassmorphism Panel Base ---- */
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(var(--panel-backdrop-blur));
+  -webkit-backdrop-filter: blur(var(--panel-backdrop-blur));
+  border: 1px solid var(--panel-border);
+  border-radius: var(--panel-radius);
+  box-shadow:
+    0 4px 32px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.glass-panel:hover {
+  border-color: var(--panel-border-active);
+  background: var(--panel-bg-hover);
+}
+
+/* ---- Glow border variants ---- */
+.glow-border-blue {
+  border-color: rgba(10, 132, 255, 0.5);
+  box-shadow: 0 0 0 1px rgba(10, 132, 255, 0.25), var(--glow-blue);
+}
+
+.glow-border-cyan {
+  border-color: rgba(0, 212, 170, 0.5);
+  box-shadow: 0 0 0 1px rgba(0, 212, 170, 0.25), var(--glow-cyan);
+}
+
+.glow-border-orange {
+  border-color: rgba(255, 107, 53, 0.5);
+  box-shadow: 0 0 0 1px rgba(255, 107, 53, 0.25), var(--glow-orange);
+}
+
+.glow-border-red {
+  border-color: rgba(255, 59, 48, 0.5);
+  box-shadow: 0 0 0 1px rgba(255, 59, 48, 0.25), var(--glow-red);
+}
+
+/* ---- Unread email glow animation ---- */
+@keyframes unread-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0px rgba(10, 132, 255, 0);
+    border-color: rgba(10, 132, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 6px 2px rgba(10, 132, 255, 0.5);
+    border-color: rgba(10, 132, 255, 0.7);
+  }
+}
+
+.unread-glow {
+  animation: unread-pulse 2.5s ease-in-out infinite;
+}
+
+/* ---- Panel header bar ---- */
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.panel-header-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-electric-blue);
+  text-shadow: var(--glow-blue-sm);
+}
+
+/* ---- Neon text glow ---- */
+.neon-text-blue {
+  color: var(--color-electric-blue);
+  text-shadow: 0 0 6px rgba(10, 132, 255, 0.7), 0 0 12px rgba(10, 132, 255, 0.4);
+}
+
+.neon-text-cyan {
+  color: var(--color-cyan-green);
+  text-shadow: 0 0 6px rgba(0, 212, 170, 0.7), 0 0 12px rgba(0, 212, 170, 0.4);
+}
+
+/* ---- Scan line overlay effect (optional aesthetic) ---- */
+.scan-lines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* ---- Progress bar ---- */
+.progress-bar-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-electric-blue), var(--color-cyan-green));
+  box-shadow: 0 0 6px rgba(10, 132, 255, 0.5);
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Liquid fill animation on initial load */
+@keyframes liquid-fill {
+  0% { width: 0%; opacity: 0.5; }
+  60% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+.progress-bar-fill.animate-fill {
+  animation: liquid-fill 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ---- Card 3D tilt on hover ---- */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tilt-card:hover {
+  transform: perspective(800px) rotateX(2deg) rotateY(-2deg) translateY(-2px);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    var(--glow-blue);
+}
+
+/* ---- Status badge variants ---- */
+.status-active {
+  background: rgba(0, 212, 170, 0.15);
+  color: var(--color-cyan-green);
+  border: 1px solid rgba(0, 212, 170, 0.35);
+}
+
+.status-paused {
+  background: rgba(255, 107, 53, 0.15);
+  color: var(--color-warm-orange);
+  border: 1px solid rgba(255, 107, 53, 0.35);
+}
+
+.status-blocked {
+  background: rgba(255, 59, 48, 0.15);
+  color: var(--color-crimson-red);
+  border: 1px solid rgba(255, 59, 48, 0.35);
+}
+
+.status-complete {
+  background: rgba(52, 199, 89, 0.15);
+  color: #34C759;
+  border: 1px solid rgba(52, 199, 89, 0.35);
+}
+
+/* ---- Avatar circle (email initials) ---- */
+.avatar-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ---- Loading skeleton shimmer ---- */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.10) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+  border-radius: 4px;
+}
+
+/* ---- Now marker animation (Calendar) ---- */
+@keyframes now-marker-glow {
+  0%, 100% {
+    box-shadow: 0 0 4px 1px rgba(10, 132, 255, 0.5);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 10px 3px rgba(10, 132, 255, 0.8);
+    opacity: 0.85;
+  }
+}
+
+.now-marker {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-electric-blue) 30%, var(--color-electric-blue) 70%, transparent);
+  animation: now-marker-glow 2s ease-in-out infinite;
+  position: relative;
+}
+
+.now-marker::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-electric-blue);
+  box-shadow: var(--glow-blue);
+}
+
+/* ---- Digital clock digits ---- */
+.clock-digit {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ghost-white);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+/* ---- System metric rings ---- */
+.metric-ring {
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+/* ---- Drag handle cursor ---- */
+.draggable-handle {
+  cursor: grab;
+}
+
+.draggable-handle:active {
+  cursor: grabbing;
+}
+
+/* ---- Tooltip ---- */
+.hud-tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(26, 26, 46, 0.95);
+  border: 1px solid var(--panel-border-active);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--color-ghost-white);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: var(--z-tooltip);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+/* ---- Particle dot ---- */
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--color-electric-blue);
+  box-shadow: 0 0 3px var(--color-electric-blue);
+  pointer-events: none;
+}
+
+/* ---- Collapsed panel mini bar ---- */
+.panel-collapsed {
+  height: 36px;
+  overflow: hidden;
+  transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---- Offline indicator ---- */
+.offline-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  font-family: var(--font-mono);
+  color: var(--color-warm-orange);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.offline-badge::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-warm-orange);
+  animation: unread-pulse 2s ease-in-out infinite;
+}

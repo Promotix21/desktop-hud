@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* ============================================
+   AURA Design System — CSS Custom Properties
+   ============================================ */
+:root {
+  /* Color Palette */
+  --color-electric-blue: #0A84FF;
+  --color-cyan-green: #00D4AA;
+  --color-deep-navy: #1A1A2E;
+  --color-warm-orange: #FF6B35;
+  --color-crimson-red: #FF3B30;
+  --color-ghost-white: #E8E8ED;
+  --color-dim-gray: #6B7280;
+
+  /* Panel backgrounds — glassmorphism alpha layers */
+  --panel-bg: rgba(26, 26, 46, 0.12);
+  --panel-bg-hover: rgba(26, 26, 46, 0.20);
+  --panel-bg-solid: rgba(26, 26, 46, 0.85);
+  --panel-border: rgba(10, 132, 255, 0.18);
+  --panel-border-active: rgba(10, 132, 255, 0.50);
+  --panel-backdrop-blur: 12px;
+
+  /* Typography */
+  --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+
+  /* Glow effects */
+  --glow-blue: 0 0 8px 2px rgba(10, 132, 255, 0.45);
+  --glow-blue-sm: 0 0 4px 1px rgba(10, 132, 255, 0.35);
+  --glow-cyan: 0 0 8px 2px rgba(0, 212, 170, 0.45);
+  --glow-orange: 0 0 8px 2px rgba(255, 107, 53, 0.45);
+  --glow-red: 0 0 8px 2px rgba(255, 59, 48, 0.45);
+
+  /* Layout */
+  --hud-padding: 16px;
+  --panel-radius: 12px;
+  --panel-gap: 12px;
+
+  /* Z-index layers */
+  --z-three-bg: 0;
+  --z-hud-panels: 10;
+  --z-topbar: 20;
+  --z-statusbar: 20;
+  --z-modal: 100;
+  --z-tooltip: 200;
+}
+
+/* ============================================
+   Reset & Base
+   ============================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: transparent;
+  font-family: var(--font-sans);
+  color: var(--color-ghost-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Disable default selection for HUD elements */
+.hud-no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Click-through base — background is transparent to mouse */
+.click-through {
+  pointer-events: none;
+}
+
+/* Panels capture mouse events */
+.pointer-capture {
+  pointer-events: all;
+}
+
+/* ============================================
+   Scrollbar styling for HUD panels
+   ============================================ */
+.hud-scroll::-webkit-scrollbar {
+  width: 3px;
+}
+.hud-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.hud-scroll::-webkit-scrollbar-thumb {
+  background: rgba(10, 132, 255, 0.4);
+  border-radius: 2px;
+}
+.hud-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(10, 132, 255, 0.7);
+}
+
+/* ============================================
+   Utility classes
+   ============================================ */
+.text-primary { color: var(--color-ghost-white); }
+.text-secondary { color: var(--color-dim-gray); }
+.text-accent-blue { color: var(--color-electric-blue); }
+.text-accent-cyan { color: var(--color-cyan-green); }
+.text-warning { color: var(--color-warm-orange); }
+.text-danger { color: var(--color-crimson-red); }
+
+.font-mono { font-family: var(--font-mono); }
